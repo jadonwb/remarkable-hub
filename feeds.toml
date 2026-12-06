@@ -1,0 +1,124 @@
+# Morning Edition Configuration (remarkable-hub)
+# Edit feeds, section counts, or puzzles anytime. Previously printed article URLs
+# are tracked in rm_hub.db so tomorrow's edition automatically advances to unread pieces.
+
+[newspaper]
+title = "Morning Edition"
+sudoku_difficulty = "medium"   # easy | medium | hard
+crossword_size = 9
+max_pages_per_article = 2
+
+# Optional Open-Meteo location (can also be set in gitignored .env via RM_WEATHER_*)
+weather_lat = ""
+weather_lon = ""
+weather_label = ""
+
+# How many articles to pull per section each morning
+[sections]
+devotional = 1
+ai = 1
+systems = 1
+music = 1
+bonus = 1
+
+# --- 1. Daily Lutheran Devotional & Confessional Reflection ---
+# Note: Lutheran Hour Ministries (lhm.org) and Portals of Prayer do not expose open full-text RSS.
+# These three LCMS / confessional Lutheran feeds provide clean, full-text reflections.
+[[feeds]]
+section = "devotional"
+name = "The Lutheran Witness"
+url = "https://witness.lcms.org/feed/"
+
+[[feeds]]
+section = "devotional"
+name = "Steadfast Lutherans"
+url = "https://steadfastlutherans.org/feed/"
+
+[[feeds]]
+section = "devotional"
+name = "Gottesdienst"
+url = "https://www.gottesdienst.org/gottesblog?format=rss"
+
+# --- 2. Technical AI (Research, Models & Engineering — Hype Filtered) ---
+[[feeds]]
+section = "ai"
+name = "Ahead of AI (Sebastian Raschka)"
+url = "https://magazine.sebastianraschka.com/feed"
+
+[[feeds]]
+section = "ai"
+name = "Hugging Face Blog"
+url = "https://huggingface.co/blog/feed.xml"
+
+[[feeds]]
+section = "ai"
+name = "Lilian Weng"
+url = "https://lilianweng.github.io/index.xml"
+
+[[feeds]]
+section = "ai"
+name = "Simon Willison"
+url = "https://simonwillison.net/atom/everything/"
+
+# --- 3. Embedded, Hardware & Systems (incl. Computer Enhance) ---
+[[feeds]]
+section = "systems"
+name = "Computer Enhance (Casey Muratori)"
+url = "https://www.computerenhance.com/feed"
+
+[[feeds]]
+section = "systems"
+name = "Embedded.fm"
+url = "https://embedded.fm/blog?format=rss"
+
+[[feeds]]
+section = "systems"
+name = "Interrupt (Memfault)"
+url = "https://interrupt.memfault.com/feed.xml"
+
+[[feeds]]
+section = "systems"
+name = "Chips and Cheese"
+url = "https://chipsandcheese.com/feed/"
+
+[[feeds]]
+section = "systems"
+name = "LWN.net"
+url = "https://lwn.net/headlines/rss"
+
+# --- 4. Classical Music, Piano & Violin ---
+[[feeds]]
+section = "music"
+name = "Violinist.com"
+url = "https://www.violinist.com/blog/rss.xml"
+
+[[feeds]]
+section = "music"
+name = "Piano Street"
+url = "https://www.pianostreet.com/blog/feed/"
+
+[[feeds]]
+section = "music"
+name = "The Cross-Eyed Pianist"
+url = "https://crosseyedpianist.com/feed/"
+
+[[feeds]]
+section = "music"
+name = "Interlude Classical"
+url = "https://interlude.hk/feed/"
+
+# --- 5. Rotating Bonus (Lifting, German News & Systems) ---
+[[feeds]]
+section = "bonus"
+name = "Stronger By Science"
+url = "https://www.strongerbyscience.com/feed/"
+
+[[feeds]]
+section = "bonus"
+name = "DW Top Stories (Deutsch)"
+url = "https://rss.dw.com/xml/rss-de-all"
+
+[[feeds]]
+section = "bonus"
+name = "Julia Evans"
+url = "https://jvns.ca/atom.xml"

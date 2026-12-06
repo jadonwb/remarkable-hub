@@ -1,0 +1,15 @@
+[Unit]
+Description=remarkable-hub MCP server over Tailscale HTTP
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/c/remarkable-hub
+Environment=RM_MCP_HOST=127.0.0.1
+EnvironmentFile=-%h/c/remarkable-hub/.env
+ExecStart=%h/.local/bin/uv run --project %h/c/remarkable-hub rm-hub mcp --http --host ${RM_MCP_HOST} --port 8765
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

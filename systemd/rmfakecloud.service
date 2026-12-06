@@ -1,0 +1,20 @@
+[Unit]
+Description=Self-hosted rmfakecloud server (zero-restart Paper Pro sync over Tailscale)
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+ExecStartPre=-/usr/bin/podman rm -f rmfakecloud
+ExecStart=/usr/bin/podman run --rm --name rmfakecloud \
+  -p 127.0.0.1:3000:3000 \
+  -v %h/c/remarkable-hub/data/rmfakecloud:/data:Z \
+  -e PORT=3000 \
+  -e DATADIR=/data \
+  -e LOGLEVEL=info \
+  docker.io/ddvk/rmfakecloud:latest
+ExecStop=/usr/bin/podman stop -t 10 rmfakecloud
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

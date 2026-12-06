@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+*.db
+*.db-shm
+*.db-wal
+.env
+feeds.local.toml
+
+# Large staged PDFs/dictionaries live locally (regenerate templates via scripts/generate_templates.py)
+staged/*
+!staged/SOURCES.md

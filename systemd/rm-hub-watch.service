@@ -1,0 +1,13 @@
+[Unit]
+Description=Watch Tailscale for reMarkable Paper Pro wake-up to deliver outbox and sync notes
+After=network-online.target tailscaled.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/c/remarkable-hub
+ExecStart=%h/.local/bin/uv run --project %h/c/remarkable-hub rm-hub watch
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

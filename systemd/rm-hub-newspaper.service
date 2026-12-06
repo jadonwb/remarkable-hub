@@ -1,0 +1,8 @@
+[Unit]
+Description=Grade German notes and build + push Morning Newspaper PDF to Paper Pro
+After=network-online.target tailscaled.service flm-ocr.service
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/c/remarkable-hub
+ExecStart=/usr/bin/bash -lc 'uv run --project %h/c/remarkable-hub rm-hub german grade || true; uv run --project %h/c/remarkable-hub rm-hub newspaper --push'
