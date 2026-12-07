@@ -45,6 +45,14 @@ uv run rm-hub push <file.pdf> --folder "Practice" --queue   # Delivers now or on
 uv run rm-hub outbox [list|flush]       # Inspect/flush queued PDFs
 uv run rm-hub watch                     # Tailscale wake watcher (runs via rm-hub-watch.service)
 uv run rm-hub whiteboard --start        # Grab live goMarkableStream frame + VLM summary
-uv run rm-hub pad                       # Use Paper Pro as a screenless Linux uinput graphics tablet
+uv run rm-hub pad                       # Basic SSH uinput bridge (for full Pad Mode + Hyprland window lock, see rmpad below)
 uv run pytest -v                        # Run test suite
 ```
+
+## Companion Apps
+
+| Repo | Purpose |
+|---|---|
+| [jadonwb/rmpad](https://github.com/jadonwb/rmpad) | Native reMarkable **Pad Mode** AppLoad/Vellum app (blank/dot/grid canvas, stylus-only `EVIOCGRAB`, Marker Plus eraser) + Linux `/dev/uinput` graphics-tablet bridge with live Hyprland window locking |
+| [jadonwb/rmhub](https://github.com/jadonwb/rmhub) | Native Omarchy Qt Quick desktop client for `rmfakecloud` (library browser, drag-and-drop upload, in-app PDF/EPUB viewer) and `goMarkableStream` Live Mirror |
+| [jadonwb/sketch](https://github.com/jadonwb/sketch) | Standalone Omarchy Qt Quick canvas, image, and PDF annotator supporting Wayland `wp_tablet_v2` styluses (pressure & eraser), custom colors, and PNG export |
